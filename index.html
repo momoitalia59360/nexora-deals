@@ -89,8 +89,19 @@ function render(){
   const tag=document.createElement("div");tag.className="tag";tag.textContent=p.cat;
   const title=document.createElement("h3");title.textContent=p.name;
   const desc=document.createElement("p");desc.textContent=p.desc;
-  const link=document.createElement("a");link.className="btn";link.textContent="Offres bientôt disponibles";link.href="#";
-  link.addEventListener("click",e=>e.preventDefault());
+ const link=document.createElement("a");
+link.className="btn";
+
+if(p.link){
+    link.textContent="Voir l'offre";
+    link.href=p.link;
+    link.target="_blank";
+    link.rel="sponsored noopener noreferrer";
+}else{
+    link.textContent="Offre bientôt disponible";
+    link.href="#";
+    link.addEventListener("click",e=>e.preventDefault());
+}
   body.append(tag,title,desc,link);card.append(visual,body);grid.append(card);
  });
 }
